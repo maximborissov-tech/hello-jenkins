@@ -1,0 +1,184 @@
+Started by user Maksim Borisov
+Obtained Jenkinsfile from git https://github.com/maximborissov-tech/hello-jenkins.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/hello-jenkins
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/hello-jenkins/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/maximborissov-tech/hello-jenkins.git # timeout=10
+Fetching upstream changes from https://github.com/maximborissov-tech/hello-jenkins.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/maximborissov-tech/hello-jenkins.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 93f61abe1bca42d6465da5e69e06644eda04619b (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 93f61abe1bca42d6465da5e69e06644eda04619b # timeout=10
+Commit message: "Fix nginx config syntax error"
+ > git rev-list --no-walk 854a3f7008532756919c3b0bf10d8b484ea45084 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Info)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-14T18:48:15.866Z] + git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-14T18:48:15.960Z] MODE=deploy
+[Pipeline] echo
+[2026-12-14T18:48:15.979Z] Git commit (full): 93f61abe1bca42d6465da5e69e06644eda04619b
+[Pipeline] sh
+[2026-12-14T18:48:16.245Z] + git log -1 --oneline
+[2026-12-14T18:48:16.245Z] 93f61ab Fix nginx config syntax error
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Nginx config test)
+[Pipeline] echo
+[2026-12-14T18:48:16.373Z] Image tag for this build: build-8-93f61abe1bca
+[Pipeline] sh
+[2026-12-14T18:48:16.638Z] + docker build -t hello-nginx:build-8-93f61abe1bca nginx
+[2026-12-14T18:48:16.639Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-14T18:48:16.639Z]             Install the buildx component to build images with BuildKit:
+[2026-12-14T18:48:16.639Z]             https://docs.docker.com/go/buildx/
+[2026-12-14T18:48:16.639Z] 
+[2026-12-14T18:48:16.639Z] Sending build context to Docker daemon  3.072kB[2026-12-14T18:48:16.639Z] 
+[2026-12-14T18:48:16.639Z] Step 1/2 : FROM nginx:1.27-alpine
+[2026-12-14T18:48:16.639Z]  ---> 65645c7bb6a0
+[2026-12-14T18:48:16.639Z] Step 2/2 : COPY default.conf /etc/nginx/conf.d/default.conf
+[2026-12-14T18:48:16.639Z]  ---> Using cache
+[2026-12-14T18:48:16.639Z]  ---> 4f13bc8ff55a
+[2026-12-14T18:48:16.639Z] Successfully built 4f13bc8ff55a
+[2026-12-14T18:48:16.639Z] Successfully tagged hello-nginx:build-8-93f61abe1bca
+[2026-12-14T18:48:16.639Z] + docker run --rm hello-nginx:build-8-93f61abe1bca nginx -t
+[2026-12-14T18:48:16.889Z] /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+[2026-12-14T18:48:16.889Z] /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+[2026-12-14T18:48:16.889Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+[2026-12-14T18:48:16.889Z] 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+[2026-12-14T18:48:16.889Z] 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+[2026-12-14T18:48:16.889Z] /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+[2026-12-14T18:48:16.889Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+[2026-12-14T18:48:16.889Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+[2026-12-14T18:48:16.889Z] /docker-entrypoint.sh: Configuration complete; ready for start up
+[2026-12-14T18:48:16.889Z] nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+[2026-12-14T18:48:16.889Z] nginx: configuration file /etc/nginx/nginx.conf test is successful
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build app image)
+[Pipeline] sh
+[2026-12-14T18:48:17.228Z] + docker build --label org.opencontainers.image.revision=93f61abe1bca42d6465da5e69e06644eda04619b -t hello-app:build-8-93f61abe1bca app
+[2026-12-14T18:48:17.228Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-14T18:48:17.228Z]             Install the buildx component to build images with BuildKit:
+[2026-12-14T18:48:17.228Z]             https://docs.docker.com/go/buildx/
+[2026-12-14T18:48:17.228Z] 
+[2026-12-14T18:48:17.228Z] Sending build context to Docker daemon  4.096kB[2026-12-14T18:48:17.228Z] 
+[2026-12-14T18:48:17.228Z] Step 1/10 : FROM python:3.12-slim
+[2026-12-14T18:48:17.228Z]  ---> 5b5fe805d367
+[2026-12-14T18:48:17.228Z] Step 2/10 : ENV PYTHONUNBUFFERED=1     APP_PORT=8000
+[2026-12-14T18:48:17.228Z]  ---> Using cache
+[2026-12-14T18:48:17.228Z]  ---> e4cdbc60df69
+[2026-12-14T18:48:17.228Z] Step 3/10 : WORKDIR /app
+[2026-12-14T18:48:17.228Z]  ---> Using cache
+[2026-12-14T18:48:17.228Z]  ---> 0226087020d9
+[2026-12-14T18:48:17.228Z] Step 4/10 : COPY app.py .
+[2026-12-14T18:48:17.228Z]  ---> Using cache
+[2026-12-14T18:48:17.228Z]  ---> 1eb3d373a367
+[2026-12-14T18:48:17.228Z] Step 5/10 : RUN useradd --system --uid 10001 appuser
+[2026-12-14T18:48:17.228Z]  ---> Using cache
+[2026-12-14T18:48:17.228Z]  ---> 856e2ef1e790
+[2026-12-14T18:48:17.228Z] Step 6/10 : USER appuser
+[2026-12-14T18:48:17.228Z]  ---> Using cache
+[2026-12-14T18:48:17.228Z]  ---> b09838f3f7b6
+[2026-12-14T18:48:17.228Z] Step 7/10 : EXPOSE 8000
+[2026-12-14T18:48:17.228Z]  ---> Using cache
+[2026-12-14T18:48:17.228Z]  ---> b1b0c45529bc
+[2026-12-14T18:48:17.228Z] Step 8/10 : HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)" || exit 1
+[2026-12-14T18:48:17.228Z]  ---> Using cache
+[2026-12-14T18:48:17.228Z]  ---> 9dfdf3558d96
+[2026-12-14T18:48:17.228Z] Step 9/10 : CMD ["python", "app.py"]
+[2026-12-14T18:48:17.228Z]  ---> Using cache
+[2026-12-14T18:48:17.228Z]  ---> b10411707f4d
+[2026-12-14T18:48:17.228Z] Step 10/10 : LABEL org.opencontainers.image.revision=93f61abe1bca42d6465da5e69e06644eda04619b
+[2026-12-14T18:48:17.228Z]  ---> Running in 5cc25ce7d104
+[2026-12-14T18:48:18.572Z]  ---> Removed intermediate container 5cc25ce7d104
+[2026-12-14T18:48:18.572Z]  ---> 5c2bd82d0795
+[2026-12-14T18:48:18.572Z] Successfully built 5c2bd82d0795
+[2026-12-14T18:48:18.572Z] Successfully tagged hello-app:build-8-93f61abe1bca
+[2026-12-14T18:48:18.572Z] + echo Built image hello-app:build-8-93f61abe1bca from commit 93f61abe1bca42d6465da5e69e06644eda04619b
+[2026-12-14T18:48:18.572Z] Built image hello-app:build-8-93f61abe1bca from commit 93f61abe1bca42d6465da5e69e06644eda04619b
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] sh
+[2026-12-14T18:48:18.924Z] + docker tag hello-nginx:build-8-93f61abe1bca hello-nginx:current
+[2026-12-14T18:48:18.924Z] + APP_IMAGE=hello-app:build-8-93f61abe1bca APP_VERSION=build-8-93f61abe1bca docker compose -f deploy/compose.yaml up -d --pull never --force-recreate
+[2026-12-14T18:48:18.924Z]  Container hello-stand-app-1 Recreate 
+[2026-12-14T18:48:19.175Z]  Container hello-stand-app-1 Recreated 
+[2026-12-14T18:48:19.175Z]  Container hello-stand-nginx-1 Recreate 
+[2026-12-14T18:48:19.726Z]  Container hello-stand-nginx-1 Recreated 
+[2026-12-14T18:48:19.726Z]  Container hello-stand-app-1 Starting 
+[2026-12-14T18:48:19.726Z]  Container hello-stand-app-1 Started 
+[2026-12-14T18:48:19.726Z]  Container hello-stand-nginx-1 Starting 
+[2026-12-14T18:48:19.976Z]  Container hello-stand-nginx-1 Started 
+[2026-12-14T18:48:19.976Z] + docker compose -f deploy/compose.yaml ps
+[2026-12-14T18:48:19.976Z] + true
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Rollback: validate tag)
+Stage "Rollback: validate tag" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Rollback)
+Stage "Rollback" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test)
+[Pipeline] sh
+[2026-12-14T18:48:20.493Z] + bash scripts/smoke_test.sh http://host.docker.internal:8080 build-8-93f61abe1bca
+[2026-12-14T18:48:20.493Z] Smoke test: url=http://host.docker.internal:8080 expected_version=build-8-93f61abe1bca
+[2026-12-14T18:48:20.493Z] Pass 1/15:
+[2026-12-14T18:48:20.493Z]   GET /               -> 200 'Hello, DevOps! Version: build-8-93f61abe1bca'
+[2026-12-14T18:48:20.493Z]   GET /health         -> 200 'ok'
+[2026-12-14T18:48:20.493Z]   GET /not-found-test -> 404
+[2026-12-14T18:48:20.493Z] SMOKE TEST PASSED (all checks in one pass)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-14T18:48:20.588Z] SUCCESS: mode=deploy, version=build-8-93f61abe1bca
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

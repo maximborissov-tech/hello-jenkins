@@ -1,0 +1,124 @@
+Started by user Maksim Borisov
+Obtained Jenkinsfile from git https://github.com/maximborissov-tech/hello-jenkins.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/hello-jenkins
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/hello-jenkins/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/maximborissov-tech/hello-jenkins.git # timeout=10
+Fetching upstream changes from https://github.com/maximborissov-tech/hello-jenkins.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/maximborissov-tech/hello-jenkins.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision c6953f7f8d74de940d673d9fdd5c68db4596f4ac (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f c6953f7f8d74de940d673d9fdd5c68db4596f4ac # timeout=10
+Commit message: "Change greeting to Hello, DevOps"
+ > git rev-list --no-walk c6953f7f8d74de940d673d9fdd5c68db4596f4ac # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Info)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-14T17:38:19.850Z] + git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-14T17:38:19.926Z] MODE=rollback
+[Pipeline] echo
+[2026-12-14T17:38:19.944Z] Git commit (full): c6953f7f8d74de940d673d9fdd5c68db4596f4ac
+[Pipeline] sh
+[2026-12-14T17:38:20.214Z] + git log -1 --oneline
+[2026-12-14T17:38:20.214Z] c6953f7 Change greeting to Hello, DevOps
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Nginx config test)
+Stage "Nginx config test" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build app image)
+Stage "Build app image" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+Stage "Deploy" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Rollback: validate tag)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-14T17:38:20.895Z] + docker image inspect hello-app:build-1-15652895f04a
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-14T17:38:20.947Z] Rollback to image tag: build-1-15652895f04a
+[Pipeline] sh
+[2026-12-14T17:38:21.214Z] + docker image inspect -f {{ index .Config.Labels "org.opencontainers.image.revision" }} hello-app:build-1-15652895f04a
+[2026-12-14T17:38:21.214Z] + echo Image was built from commit: 15652895f04aa561ed9e41239cb103efb54c10ec
+[2026-12-14T17:38:21.214Z] Image was built from commit: 15652895f04aa561ed9e41239cb103efb54c10ec
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Rollback)
+[Pipeline] sh
+[2026-12-14T17:38:21.571Z] + APP_IMAGE=hello-app:build-1-15652895f04a APP_VERSION=build-1-15652895f04a docker compose -f deploy/compose.yaml up -d --pull never --no-deps --force-recreate app
+[2026-12-14T17:38:21.571Z]  Container hello-stand-app-1 Recreate 
+[2026-12-14T17:38:21.822Z]  Container hello-stand-app-1 Recreated 
+[2026-12-14T17:38:21.822Z]  Container hello-stand-app-1 Starting 
+[2026-12-14T17:38:22.072Z]  Container hello-stand-app-1 Started 
+[2026-12-14T17:38:22.073Z] + docker compose -f deploy/compose.yaml ps
+[2026-12-14T17:38:22.073Z] + true
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test)
+[Pipeline] sh
+[2026-12-14T17:38:22.425Z] + bash scripts/smoke_test.sh http://host.docker.internal:8080 build-1-15652895f04a
+[2026-12-14T17:38:22.425Z] Smoke test: url=http://host.docker.internal:8080 expected_version=build-1-15652895f04a
+[2026-12-14T17:38:22.425Z] Pass 1/15:
+[2026-12-14T17:38:22.425Z]   GET /               -> 200 'Hello, world! Version: build-1-15652895f04a'
+[2026-12-14T17:38:22.425Z]   GET /health         -> 200 'ok'
+[2026-12-14T17:38:22.425Z]   GET /not-found-test -> 404
+[2026-12-14T17:38:22.425Z] SMOKE TEST PASSED (all checks in one pass)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-14T17:38:22.531Z] SUCCESS: mode=rollback, version=build-1-15652895f04a
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

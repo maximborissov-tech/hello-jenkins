@@ -1,0 +1,129 @@
+Started by user Maksim Borisov
+Obtained Jenkinsfile from git https://github.com/maximborissov-tech/hello-jenkins.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/hello-jenkins
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/hello-jenkins/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/maximborissov-tech/hello-jenkins.git # timeout=10
+Fetching upstream changes from https://github.com/maximborissov-tech/hello-jenkins.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/maximborissov-tech/hello-jenkins.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 854a3f7008532756919c3b0bf10d8b484ea45084 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 854a3f7008532756919c3b0bf10d8b484ea45084 # timeout=10
+Commit message: "Break nginx config (syntax error demo)"
+ > git rev-list --no-walk c6953f7f8d74de940d673d9fdd5c68db4596f4ac # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Info)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-14T17:47:00.380Z] + git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-14T17:47:00.460Z] MODE=deploy
+[Pipeline] echo
+[2026-12-14T17:47:00.477Z] Git commit (full): 854a3f7008532756919c3b0bf10d8b484ea45084
+[Pipeline] sh
+[2026-12-14T17:47:00.745Z] + git log -1 --oneline
+[2026-12-14T17:47:00.746Z] 854a3f7 Break nginx config (syntax error demo)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Nginx config test)
+[Pipeline] echo
+[2026-12-14T17:47:00.838Z] Image tag for this build: build-7-854a3f700853
+[Pipeline] sh
+[2026-12-14T17:47:01.105Z] + docker build -t hello-nginx:build-7-854a3f700853 nginx
+[2026-12-14T17:47:01.105Z] DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+[2026-12-14T17:47:01.105Z]             Install the buildx component to build images with BuildKit:
+[2026-12-14T17:47:01.105Z]             https://docs.docker.com/go/buildx/
+[2026-12-14T17:47:01.105Z] 
+[2026-12-14T17:47:01.105Z] Sending build context to Docker daemon  3.072kB[2026-12-14T17:47:01.105Z] 
+[2026-12-14T17:47:01.105Z] Step 1/2 : FROM nginx:1.27-alpine
+[2026-12-14T17:47:01.105Z]  ---> 65645c7bb6a0
+[2026-12-14T17:47:01.105Z] Step 2/2 : COPY default.conf /etc/nginx/conf.d/default.conf
+[2026-12-14T17:47:01.656Z]  ---> 4f72fdaae422
+[2026-12-14T17:47:01.656Z] Successfully built 4f72fdaae422
+[2026-12-14T17:47:01.656Z] Successfully tagged hello-nginx:build-7-854a3f700853
+[2026-12-14T17:47:01.656Z] + docker run --rm hello-nginx:build-7-854a3f700853 nginx -t
+[2026-12-14T17:47:01.656Z] /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+[2026-12-14T17:47:01.656Z] /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+[2026-12-14T17:47:01.656Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+[2026-12-14T17:47:01.656Z] 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+[2026-12-14T17:47:01.656Z] 10-listen-on-ipv6-by-default.sh: info: /etc/nginx/conf.d/default.conf differs from the packaged version
+[2026-12-14T17:47:01.656Z] /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+[2026-12-14T17:47:01.656Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+[2026-12-14T17:47:01.656Z] /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+[2026-12-14T17:47:01.656Z] /docker-entrypoint.sh: Configuration complete; ready for start up
+[2026-12-14T17:47:01.656Z] 2026/12/14 17:47:01 [emerg] 1#1: invalid parameter "server_name" in /etc/nginx/conf.d/default.conf:3
+[2026-12-14T17:47:01.656Z] nginx: [emerg] invalid parameter "server_name" in /etc/nginx/conf.d/default.conf:3
+[2026-12-14T17:47:01.656Z] nginx: configuration file /etc/nginx/nginx.conf test failed
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build app image)
+Stage "Build app image" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+Stage "Deploy" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Rollback: validate tag)
+Stage "Rollback: validate tag" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Rollback)
+Stage "Rollback" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test)
+Stage "Smoke test" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-14T17:47:02.447Z] FAILED: mode=deploy. See the stage above for the reason.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

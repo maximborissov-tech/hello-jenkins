@@ -1,0 +1,108 @@
+Started by user Maksim Borisov
+Obtained Jenkinsfile from git https://github.com/maximborissov-tech/hello-jenkins.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/hello-jenkins
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/hello-jenkins/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/maximborissov-tech/hello-jenkins.git # timeout=10
+Fetching upstream changes from https://github.com/maximborissov-tech/hello-jenkins.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --tags --force --progress -- https://github.com/maximborissov-tech/hello-jenkins.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision c6953f7f8d74de940d673d9fdd5c68db4596f4ac (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f c6953f7f8d74de940d673d9fdd5c68db4596f4ac # timeout=10
+Commit message: "Change greeting to Hello, DevOps"
+ > git rev-list --no-walk c6953f7f8d74de940d673d9fdd5c68db4596f4ac # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Info)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-14T17:42:02.251Z] + git rev-parse HEAD
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] echo
+[2026-12-14T17:42:02.334Z] MODE=rollback
+[Pipeline] echo
+[2026-12-14T17:42:02.351Z] Git commit (full): c6953f7f8d74de940d673d9fdd5c68db4596f4ac
+[Pipeline] sh
+[2026-12-14T17:42:02.622Z] + git log -1 --oneline
+[2026-12-14T17:42:02.622Z] c6953f7 Change greeting to Hello, DevOps
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Nginx config test)
+Stage "Nginx config test" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build app image)
+Stage "Build app image" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+Stage "Deploy" skipped due to when conditional
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Rollback: validate tag)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] sh
+[2026-12-14T17:42:03.292Z] + docker image inspect hello-app:build-999-000000000000
+[Pipeline] error
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Rollback)
+Stage "Rollback" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke test)
+Stage "Smoke test" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+[2026-12-14T17:42:03.695Z] FAILED: mode=rollback. See the stage above for the reason.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: Image hello-app:build-999-000000000000 not found locally. Service was NOT changed.
+Finished: FAILURE
