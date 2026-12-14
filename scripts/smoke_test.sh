@@ -16,16 +16,18 @@ if [[ -z "$BASE_URL" || -z "$EXPECTED_VERSION" ]]; then
 fi
 BASE_URL="${BASE_URL%/}"
 
-TMP_BODY="$(mktemp)"
-trap 'rm -f "$TMP_BODY"' EXIT
-
 CODE=""; BODY=""; FAILS=()
 
+# request <path>: sets CODE and BODY (no temp files -> works in Git Bash and Linux)
 request() {
-  CODE="$(curl -s --noproxy '*' -o "$TMP_BODY" -w '%{http_code}' --max-time 5 "$BASE_URL$1")" || true
-  [[ -z "$CODE" ]] && CODE="000"
-  BODY="$(cat "$TMP_BODY"; echo x)"; BODY="${BODY%x}"
+  local out
+  out="$(curl -s --noproxy '*' --max-time 5 -w $'\n%{http_code}' "$BASE_URL$1")" || true
+  CODE="${out##*$'\n'}"
+  BODY="${out%$'\n'*}"
+  [[ "$out" != *$'\n'* ]] && BODY=""
+  BODY="${BODY%$'\r'}"
   BODY="${BODY%$'\n'}"
+  [[ "$CODE" =~ ^[0-9]{3}$ ]] || CODE="000"
 }
 
 run_suite() {
