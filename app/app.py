@@ -5,7 +5,7 @@ import signal
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-GREETING = "Hello, world!"
+GREETING = "Hello, DevOps!"
 APP_VERSION = os.environ.get("APP_VERSION", "unknown")
 PORT = int(os.environ.get("APP_PORT", "8000"))
 
