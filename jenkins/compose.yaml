@@ -1,0 +1,19 @@
+name: jenkins
+
+services:
+  jenkins:
+    image: jenkins-docker:lts
+    build: .
+    container_name: jenkins
+    user: root
+    ports:
+      - "8081:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
