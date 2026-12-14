@@ -111,8 +111,8 @@ First time build. Skipping changelog.
 [2026-12-14T17:17:57.895Z]  ---> 900f71b2a023
 [2026-12-14T17:17:57.895Z] Step 5/10 : RUN useradd --system --uid 10001 appuser
 [2026-12-14T17:17:57.895Z]  ---> Running in 888813b5b3fd
-[2026-12-14T17:17:58.146Z] [91museradd warning: appuser's uid 10001 is greater than SYS_UID_MAX 999
-[2026-12-14T17:17:58.697Z] [0m ---> Removed intermediate container 888813b5b3fd
+[2026-12-14T17:17:58.146Z] useradd warning: appuser's uid 10001 is greater than SYS_UID_MAX 999
+[2026-12-14T17:17:58.697Z]  ---> Removed intermediate container 888813b5b3fd
 [2026-12-14T17:17:58.697Z]  ---> 8a0e19e01658
 [2026-12-14T17:17:58.697Z] Step 6/10 : USER appuser
 [2026-12-14T17:17:58.697Z]  ---> Running in 921e53816316
